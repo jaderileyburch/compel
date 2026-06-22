@@ -1,0 +1,137 @@
+ruleset_id: discovery-deficiencies
+name: Discovery response deficiency detectors
+description: >
+  Patterns of improper objections and evasive responses in discovery answers.
+  Each detector flags language commonly associated with a deficiency. This is a
+  screening aid, not a legal judgment: a flagged objection still has to be
+  evaluated against the request and the law of your jurisdiction. The Federal
+  Rules are the default frame here; state discovery rules differ, so copy this
+  file and adjust it to your forum.
+
+# A response is flagged for a detector if any of its patterns appear (substring,
+# case-insensitive) or any regex matches. category is objection or evasion.
+# withholding_terms: if a response raises an objection but contains none of
+#   these, it is flagged for failing to state whether anything is being withheld
+#   (compare Fed. R. Civ. P. 34(b)(2)(C)).
+
+withholding_terms:
+  - withheld
+  - withholding
+  - nothing is being withheld
+  - no documents are being withheld
+  - no responsive documents are being withheld
+
+privilege:
+  conclusory_descriptions:
+    - legal advice
+    - privileged
+    - attorney-client communication
+    - attorney client communication
+    - work product
+    - confidential communication
+    - reflects counsel
+  required_elements:
+    - date
+    - author
+    - recipient
+    - description
+
+detectors:
+  - id: vague_ambiguous
+    label: '"Vague and ambiguous" objection'
+    category: objection
+    severity: medium
+    patterns: ["vague", "ambiguous"]
+    note: Objection that the request is vague or ambiguous, asserted without identifying the specific term that is unclear or stating a reasonable interpretation.
+    fix: identify the specific term claimed to be ambiguous or answer under a reasonable interpretation
+    authority: ["[duty to respond under a reasonable interpretation; cite your jurisdiction's rule]"]
+
+  - id: overbroad
+    label: '"Overly broad" objection'
+    category: objection
+    severity: high
+    patterns: ["overly broad", "overbroad", "over-broad", "over broad"]
+    note: Objection that the request is overly broad, asserted without explaining in what respect or to what extent.
+    fix: state with particularity how the request is overbroad and answer the portion that is proper
+    authority: ["[requirement to state objections with specificity; cite your jurisdiction's rule]"]
+
+  - id: unduly_burdensome
+    label: '"Unduly burdensome" objection'
+    category: objection
+    severity: high
+    patterns: ["unduly burdensome", "undue burden", "oppressive", "harassing"]
+    note: Burden objection asserted without any factual showing of the burden (hours, cost, volume).
+    fix: support the burden objection with a specific factual showing or withdraw it
+    authority: ["[burden objections must be supported, not conclusory; cite your jurisdiction's rule]"]
+
+  - id: not_reasonably_calculated
+    label: 'Outdated "reasonably calculated" relevance objection'
+    category: objection
+    severity: high
+    patterns: ["reasonably calculated to lead to the discovery of admissible evidence", "reasonably calculated to lead"]
+    note: Uses the "reasonably calculated to lead to admissible evidence" formulation, which was removed from the federal relevance standard in the 2015 amendments to Fed. R. Civ. P. 26(b)(1). The objection states the wrong standard.
+    fix: apply the current proportionality and relevance standard, not the superseded phrase
+    authority: ["Fed. R. Civ. P. 26(b)(1) (as amended 2015)"]
+
+  - id: relevance_boilerplate
+    label: Boilerplate relevance objection
+    category: objection
+    severity: medium
+    patterns: ["not relevant", "irrelevant", "not material"]
+    note: Relevance objection asserted without explanation of why the request is outside the scope of discovery.
+    fix: explain the basis for the relevance objection or answer
+    authority: ["[scope of discovery in your jurisdiction]"]
+
+  - id: privilege_assertion
+    label: Privilege asserted
+    category: objection
+    severity: high
+    patterns: ["attorney-client privilege", "attorney client privilege", "work product", "work-product", "privileged"]
+    note: A privilege is asserted. Confirm a privilege log was served that describes each withheld item in enough detail to assess the claim.
+    fix: serve or supplement a privilege log adequate to assess each withheld item
+    authority: ["[privilege log requirement; cite your jurisdiction's rule, e.g. Fed. R. Civ. P. 26(b)(5)]"]
+
+  - id: subject_to_objections
+    label: 'Answer given "subject to" objections'
+    category: evasion
+    severity: high
+    patterns: ["subject to and without waiving", "subject to the foregoing", "without waiving", "subject to these objections", "subject to said objections"]
+    note: The response objects and then answers "subject to" the objections, leaving it unclear what, if anything, was withheld on the basis of the objection.
+    fix: state plainly whether any responsive information or documents are being withheld
+    authority: ["Fed. R. Civ. P. 34(b)(2)(C)"]
+
+  - id: will_produce_vague
+    label: Vague promise to produce
+    category: evasion
+    severity: medium
+    patterns: ["will produce responsive documents", "will produce non-privileged", "will produce documents", "documents will be produced"]
+    note: A promise to produce without stating what will be produced or when, which is not a completed response.
+    fix: specify the documents to be produced and a date certain for production
+    authority: ["[reasonable time and completeness of production]"]
+
+  - id: nonspecific_reference
+    label: Non-specific reference in lieu of an answer
+    category: evasion
+    severity: medium
+    patterns: ["see documents produced", "refers plaintiff to", "refers defendant to", "see response to", "documents speak for themselves", "see attached"]
+    note: Points elsewhere instead of answering, without identifying the specific documents by Bates number or the specific prior response.
+    fix: identify the responsive documents by Bates number or answer directly
+    authority: ["[specificity of document references; Fed. R. Civ. P. 33(d) for business records]"]
+
+  - id: lacks_knowledge
+    label: '"Lacks sufficient information" without inquiry'
+    category: evasion
+    severity: medium
+    patterns: ["lacks sufficient information", "lacks knowledge or information", "unable to admit or deny", "insufficient information to admit or deny"]
+    note: For a request for admission, this is improper unless a reasonable inquiry was made and the information known or readily obtainable is insufficient.
+    fix: state that a reasonable inquiry was made, or admit or deny
+    authority: ["[reasonable inquiry requirement for admissions; Fed. R. Civ. P. 36(a)(4)]"]
+
+  - id: discovery_ongoing
+    label: '"Discovery is ongoing" non-answer'
+    category: evasion
+    severity: low
+    patterns: ["discovery is ongoing", "investigation continues", "investigation is continuing", "reserves the right to supplement", "discovery and investigation are ongoing"]
+    note: Used to avoid giving the information currently known. A party must answer based on information presently available.
+    fix: answer based on currently available information and supplement later as required
+    authority: ["[duty to answer with currently available information and to supplement]"]

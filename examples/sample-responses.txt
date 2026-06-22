@@ -1,0 +1,27 @@
+DEFENDANT'S RESPONSES TO PLAINTIFF'S FIRST SET OF DISCOVERY (illustrative sample)
+
+INTERROGATORY NO. 1: Identify all persons with knowledge of the account at issue.
+
+RESPONSE: Defendant objects that this Interrogatory is vague, ambiguous, overly broad, and unduly burdensome. Defendant further objects that the request is not reasonably calculated to lead to the discovery of admissible evidence. Subject to and without waiving the foregoing objections, Defendant states that discovery is ongoing and Defendant reserves the right to supplement.
+
+REQUEST FOR PRODUCTION NO. 1: Produce the agreement governing the account.
+
+RESPONSE: Defendant objects that this Request is overly broad and unduly burdensome. Subject to and without waiving said objections, Defendant will produce responsive documents.
+
+REQUEST FOR ADMISSION NO. 1: Admit that you do not possess the original signed agreement.
+
+RESPONSE: Defendant lacks sufficient information to admit or deny this Request and on that basis denies it.
+
+INTERROGATORY NO. 2: State the basis for the balance claimed.
+
+RESPONSE: Defendant objects that this Interrogatory is irrelevant. Subject to and without waiving the objection, see documents produced.
+
+REQUEST FOR PRODUCTION NO. 2: Produce all communications with the original creditor.
+
+RESPONSE: Defendant objects to the extent this Request seeks documents protected by the attorney-client privilege and the work product doctrine. Responsive non-privileged documents will be produced.
+
+PRIVILEGE LOG
+
+1. 03/14/2024; email; privileged communication; withheld.
+
+2. Memorandum dated January 8, 2024, from A. Lawyer to B. Client analyzing litigation strategy and providing legal advice regarding the account, withheld as attorney-client privileged and work product.

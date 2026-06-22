@@ -1,0 +1,43 @@
+ruleset_id: my-discovery-rules
+name: Descriptive name of this detector set
+
+# Detectors flag language patterns in a response. category is objection or
+# evasion. A response is flagged for a detector if any pattern (substring,
+# case-insensitive) or any regex matches. Detection is by language, not legal
+# sufficiency, so always verify. Adjust to your jurisdiction's discovery rules.
+
+description: >
+  What this detector set covers and the rules it is based on. Note the forum.
+
+withholding_terms:
+  # If a response raises an objection but contains none of these, it is flagged
+  # for not stating whether anything is being withheld.
+  - withheld
+  - withholding
+  - nothing is being withheld
+
+privilege:
+  conclusory_descriptions:
+    - privileged
+    - legal advice
+    - work product
+  required_elements:
+    - date
+    - author
+    - recipient
+    - description
+
+detectors:
+  - id: example_detector
+    label: Human-readable name of the deficiency
+    category: objection          # objection | evasion
+    severity: high               # high | medium | low
+    patterns:
+      - phrase that signals this deficiency
+      - another such phrase
+    regex:
+      - "optional regex"
+    note: Plain-language explanation shown in the report.
+    fix: short instruction used in the letter and motion (e.g. "state with particularity ...").
+    authority:
+      - "Cite the controlling rule or case. Verify it."
